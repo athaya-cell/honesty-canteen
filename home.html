@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honesty Canteen</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background-color: #faf4e8;
+            font-family: Arial, sans-serif;
+            color: #342d25;
+        }
+
+        .container-home {
+            max-width: 480px;
+            min-height: 100vh;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.1;
+            color: #342d25;
+            text-decoration: none;
+        }
+
+        .logo span {
+            display: block;
+            background: #efa93c;
+            color: white;
+            font-size: 11px;
+            text-align: center;
+            border-radius: 10px;
+            padding: 3px;
+        }
+
+        .header-icon {
+            font-size: 25px;
+            color: #342d25;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* MENU NAVIGASI */
+        .menu-dropdown {
+            display: none;
+            background: #fffdf8;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .menu-dropdown.active {
+            display: block;
+        }
+
+        .menu-dropdown a {
+            display: block;
+            padding: 12px;
+            color: #342d25;
+            text-decoration: none;
+            font-size: 14px;
+            border-bottom: 1px solid #eee5d7;
+        }
+
+        .menu-dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        .menu-dropdown a:hover {
+            background: #faf4e8;
+            border-radius: 8px;
+        }
+
+        /* KERANJANG */
+        .cart-count {
+            position: absolute;
+            top: -7px;
+            right: -9px;
+            background: #efa93c;
+            color: white;
+            font-size: 10px;
+            border-radius: 50%;
+            padding: 2px 6px;
+        }
+
+        /* PRODUK */
+        .product-card {
+            background: #fffdf8;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 115px;
+            object-fit: contain;
+            margin-bottom: 8px;
+        }
+
+        .product-card h6 {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #342d25;
+}
+
+.product-price {
+    font-weight: bold;
+    margin: 0;
+    color: #342d25;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container-home">
+
+    <!-- HEADER -->
+    <div class="header d-flex justify-content-between align-items-center">
+
+        <!-- IKON MENU -->
+        <a href="javascript:void(0)"
+           onclick="toggleMenu()"
+           class="header-icon">
+
+            <i class="bi bi-list"></i>
+
+        </a>
+
+        <!-- LOGO -->
+        <a href="home.html" class="logo text-center">
+
+            <i class="bi bi-cup-hot-fill"></i> HONESTY
+
+            <span>CANTEEN</span>
+
+        </a>
+
+        <!-- IKON KERANJANG -->
+        <a href="keranjang.html"
+           class="header-icon position-relative">
+
+            <i class="bi bi-cart3"></i>
+
+            <span class="cart-count" id="jumlahCart">0</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- MENU NAVIGASI -->
+    <div class="menu-dropdown" id="menuDropdown">
+
+        <a href="home.html">
+            <i class="bi bi-house-door me-2"></i>
+            Home
+        </a>
+
+        <a href="profil.html">
+            <i class="bi bi-person-circle me-2"></i>
+            Profil
+        </a>
+
+        <a href="keranjang.html">
+            <i class="bi bi-cart3 me-2"></i>
+            Keranjang
+        </a>
+
+        <a href="riwayat.html">
+            <i class="bi bi-clock-history me-2"></i>
+            Riwayat Pesanan
+        </a>
+
+    </div>
+
+
+    <!-- DAFTAR PRODUK -->
+    <div class="row row-cols-2 g-3" id="produk">
+
+        <!-- PRODUK 1 -->
+        <div class="col">
+            <a href="detail-produk.html?nama=Sanqua&harga=2000&gambar=sanqua.jpeg"
+               class="text-decoration-none text-dark">
+
+                <div class="product-card">
+                    <img src="assets/images/sanqua.jpeg" alt="Sanqua">
+                    <h6>Sanqua</h6>
+                    <p class="product-price">Rp 2.000</p>
+                </div>
+
+            </a>
+        </div>
+
+        <!-- PRODUK 2 -->
+        <div class="col">
+            <a href="detail-produk.html?nama=Aquaviva&harga=3000&gambar=aquaviva.jpeg"
+               class="text-decoration-none text-dark">
+
+                <div class="product-card">
+                    <img src="assets/images/aquaviva.jpeg" alt="Aquaviva">
+                    <h6>Aquaviva</h6>
+                    <p class="product-price">Rp 3.000</p>
+                </div>
+
+            </a>
+        </div>
+
+        <!-- PRODUK 3 -->
+        <div class="col">
+            <a href="detail-produk.html?nama=Air Hass&harga=2000&gambar=air_hass.jpeg"
+               class="text-decoration-none text-dark">
+
+                <div class="product-card">
+                    <img src="assets/images/air_hass.jpeg" alt="Air Hass">
+                    <h6>Air Hass</h6>
+                    <p class="product-price">Rp 2.000</p>
+                </div>
+
+            </a>
+        </div>
+
+        <!-- PRODUK 4 -->
+        <div class="col">
+            <a href="detail-produk.html?nama=Oky Jelly&harga=2000&gambar=oky_jelly_drink.jpeg"
+               class="text-decoration-none text-dark">
+
+                <div class="product-card">
+                    <img src="assets/images/oky_jelly_drink.jpeg" alt="Oky Jelly">
+                    <h6>Oky Jelly</h6>
+                    <p class="product-price">Rp 2.000</p>
+                </div>
+
+            </a>
+        </div>
+
+        <!-- PRODUK 5 -->
+        <div class="col">
+            <a href="detail-produk.html?nama=Teh Pucuk&harga=4000&gambar=pucuk.jpeg"
+               class="text-decoration-none text-dark">
+
+                <div class="product-card">
+                    <img src="assets/images/pucuk.jpeg" alt="Teh Pucuk">
+                    <h6>Teh Pucuk</h6>
+                    <p class="product-price">Rp 4.000</p>
+                </div>
+
+            </a>
+        </div>
+
+        <!-- PRODUK 6 -->
+        <div class="col">
+            <a href="detail-produk.html?nama=Golda&harga=4000&gambar=golda.jpeg"
+               class="text-decoration-none text-dark">
+
+                <div class="product-card">
+                    <img src="assets/images/golda.jpeg" alt="Golda">
+                    <h6>Golda</h6>
+                    <p class="product-price">Rp 4.000</p>
+                </div>
+
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+// BUKA DAN TUTUP MENU
+function toggleMenu() {
+
+    const menu = document.getElementById("menuDropdown");
+
+    menu.classList.toggle("active");
+
+}
+
+
+// MENGAMBIL DATA KERANJANG
+function updateCart() {
+
+    let keranjang = [];
+
+    try {
+
+        keranjang = JSON.parse(
+            localStorage.getItem("honestyCart")
+        ) || [];
+
+    } catch(error) {
+
+        keranjang = [];
+
+    }
+
+    const jumlah = keranjang.reduce(function(total, item) {
+
+        return total + Number(item.jumlah || 0);
+
+    }, 0);
+
+    document.getElementById("jumlahCart").textContent = jumlah;
+
+}
+
+
+// JALANKAN FUNGSI
+updateCart();
+
+</script>
+
+</body>
+</html>

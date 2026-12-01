@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detail Produk - Honesty Canteen</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #faf4e8;
+            font-family: Arial, sans-serif;
+            color: #342d25;
+            margin: 0;
+        }
+
+        .detail-container {
+            max-width: 480px;
+            min-height: 100vh;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header a {
+            color: #59452f;
+            font-size: 21px;
+            text-decoration: none;
+        }
+
+        .cart-link {
+            font-size: 15px !important;
+        }
+
+        /* FOTO PRODUK */
+        .product-image-box {
+            width: 100%;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* DETAIL PRODUK */
+        .product-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .product-price {
+            font-size: 17px;
+            font-weight: 600;
+            color: #795b39;
+        }
+
+        .product-description {
+            color: #6c6255;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        .quality {
+            font-size: 13px;
+            color: #806d55;
+            margin-top: 12px;
+        }
+
+        /* QUANTITY */
+        .quantity-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px auto;
+            background: #fffdf8;
+            width: fit-content;
+            padding: 8px 12px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .quantity-box button {
+            border: none;
+            background: transparent;
+            font-size: 19px;
+            font-weight: bold;
+            color: #59452f;
+            cursor: pointer;
+        }
+
+        .quantity-number {
+            font-size: 16px;
+            font-weight: bold;
+            min-width: 15px;
+            text-align: center;
+        }
+
+        /* TOMBOL KERANJANG */
+        .btn-cart {
+            background: #856441;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .btn-cart:hover {
+            background: #6e5031;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="detail-container">
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <a href="home.html">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+
+        <a href="keranjang.html" class="cart-link">
+            <i class="bi bi-cart-fill"></i>
+        </a>
+
+    </div>
+
+    <!-- FOTO PRODUK -->
+    <div class="product-image-box">
+
+        <img id="gambarProduk"
+            src="assets/images/sanqua.jpeg"
+            alt="Foto Produk"
+            class="product-image">
+
+    </div>
+
+    <!-- DETAIL PRODUK -->
+    <div class="product-name" id="namaProduk">
+        Sanqua
+    </div>
+
+    <div class="product-price" id="hargaProduk">
+        Rp 2.000
+    </div>
+
+    <div class="product-description" id="deskripsiProduk">
+        Air mineral berkualitas, segar dan menyehatkan.
+    </div>
+
+    <div class="quality">
+        Quality
+    </div>
+
+    <!-- QUANTITY -->
+    <div class="quantity-box">
+
+        <button type="button" onclick="ubahJumlah(-1)">
+            <i class="bi bi-dash"></i>
+        </button>
+
+        <span class="quantity-number" id="jumlah">1</span>
+
+        <button type="button" onclick="ubahJumlah(1)">
+            <i class="bi bi-plus"></i>
+        </button>
+
+    </div>
+
+    <!-- TOMBOL KERANJANG -->
+    <button class="btn-cart" onclick="tambahKeranjang()">
+
+        <i class="bi bi-cart-plus"></i>
+        - Tambah ke Keranjang
+
+    </button>
+
+</div>
+
+<script>
+
+    // AMBIL DATA PRODUK DARI URL
+    const params = new URLSearchParams(window.location.search);
+
+    const nama = params.get("nama") || "Sanqua";
+    const harga = Number(params.get("harga")) || 2000;
+    const gambar = params.get("gambar") || "sanqua.jpeg";
+
+    const deskripsi = params.get("deskripsi") ||
+        "Air mineral berkualitas, segar dan menyehatkan.";
+
+    // TAMPILKAN DATA PRODUK
+    document.getElementById("namaProduk").textContent = nama;
+
+    document.getElementById("hargaProduk").textContent =
+        "Rp " + harga.toLocaleString("id-ID");
+
+    document.getElementById("gambarProduk").src =
+        "assets/images/" + gambar;
+
+    document.getElementById("gambarProduk").alt = nama;
+
+    document.getElementById("deskripsiProduk").textContent =
+        deskripsi;
+
+    // JUMLAH PRODUK
+    let jumlah = 1;
+
+    function ubahJumlah(nilai) {
+
+        jumlah += nilai;
+
+        if (jumlah < 1) {
+            jumlah = 1;
+        }
+
+        document.getElementById("jumlah").innerText = jumlah;
+    }
+
+    // TAMBAH KE KERANJANG
+    function tambahKeranjang() {
+
+        let keranjang = [];
+
+        try {
+            keranjang = JSON.parse(
+                localStorage.getItem("honestyCart")
+            ) || [];
+        } catch (error) {
+            keranjang = [];
+        }
+
+        // CEK APAKAH PRODUK SUDAH ADA
+        const produkAda = keranjang.find(function(item) {
+            return item.nama === nama;
+        });
+
+        if (produkAda) {
+
+            produkAda.jumlah += jumlah;
+
+        } else {
+
+            keranjang.push({
+                nama: nama,
+                harga: harga,
+                gambar: gambar,
+                jumlah: jumlah
+            });
+
+        }
+
+        // SIMPAN KE LOCAL STORAGE
+        localStorage.setItem(
+            "honestyCart",
+            JSON.stringify(keranjang)
+        );
+
+        alert(nama + " berhasil ditambahkan ke keranjang!");
+
+    }
+
+</script>
+
+</body>
+</html>

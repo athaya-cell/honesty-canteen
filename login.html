@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Login - Honesty Canteen</title>
+
+    <!-- BOOTSTRAP 6 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFF5E5;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .brand-name {
+            color: #67492F;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .brand-label {
+            background-color: #EAB64E;
+            color: white;
+            padding: 5px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .login-title {
+            color: #67492F;
+            font-size: 23px;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 8px;
+        }
+
+        .login-description {
+            color: #92795E;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            color: #67492F;
+            font-weight: 600;
+            text-align: left;
+            display: block;
+        }
+
+        .form-control {
+            background-color: #FFFFFF;
+            border: 1px solid #E3D4BD;
+            border-radius: 10px;
+            padding: 12px 15px;
+        }
+
+        .form-control:focus {
+            border-color: #B38B5E;
+            box-shadow: 0 0 0 3px rgba(179, 139, 94, .15);
+        }
+
+        .forgot-password {
+            color: #79583B;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .btn-login {
+            background-color: #79583B;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            border: none;
+            margin-top: 15px;
+        }
+
+        .btn-login:hover {
+            background-color: #5E422C;
+            color: white;
+        }
+
+        .register-text {
+            margin-top: 22px;
+            font-size: 14px;
+            color: #92795E;
+        }
+
+        .register-text a {
+            color: #79583B;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 576px) {
+            .login-container {
+                max-width: 100%;
+            }
+
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="login-wrapper">
+
+        <div class="login-container">
+
+            <!-- LOGO -->
+            <div class="mb-4">
+
+                <img src="assets/images/logo.png"
+                     alt="Logo Honesty Canteen"
+                     class="logo">
+
+                <h1 class="brand-name">
+                    HONESTY
+                </h1>
+
+                <span class="brand-label">
+                    CANTEEN
+                </span>
+
+            </div>
+
+            <!-- JUDUL LOGIN -->
+            <h2 class="login-title">
+                Selamat Datang!
+            </h2>
+
+            <p class="login-description">
+                Silakan masuk ke akun Honesty Canteen kamu
+            </p>
+
+            <!-- FORM LOGIN -->
+            <form id="loginForm">
+
+                <!-- PESAN PERINGATAN -->
+                <div id="warningMessage"
+                     class="alert alert-danger d-none text-start"
+                     role="alert">
+                </div>
+
+                <!-- USERNAME -->
+                <div class="mb-3 text-start">
+
+                    <label for="username" class="form-label">
+                        Username
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="username"
+                           name="username"
+                           placeholder="Masukkan username">
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="mb-3 text-start">
+
+                    <label for="password" class="form-label">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           class="form-control"
+                           id="password"
+                           name="password"
+                           placeholder="Masukkan password">
+
+                </div>
+
+                <!-- LUPA PASSWORD -->
+                <div class="text-end">
+
+                    <a href="#" class="forgot-password">
+                        Lupa Password?
+                    </a>
+
+                </div>
+
+                <!-- TOMBOL LOGIN -->
+                <button type="submit" class="btn-login">
+                    LOGIN
+                </button>
+
+            </form>
+
+            <!-- REGISTER -->
+            <p class="register-text">
+                Belum punya akun?
+                <a href="register.html">Daftar Sekarang</a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT VALIDASI -->
+    <script>
+
+        
+const loginForm = document.getElementById("loginForm");
+
+const username = document.getElementById("username");
+const password = document.getElementById("password");
+
+const warningMessage = document.getElementById("warningMessage");
+
+loginForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (
+        username.value.trim() === "" ||
+        password.value.trim() === ""
+    ) {
+
+        warningMessage.classList.remove("d-none");
+
+        warningMessage.innerHTML =
+            "<strong>Perhatian!</strong> Username dan password wajib diisi.";
+
+        return;
+    }
+
+    warningMessage.classList.add("d-none");
+
+    // Masuk ke halaman home
+    window.location.href = "home.html";
+
+});
+
+username.addEventListener("input", function() {
+    warningMessage.classList.add("d-none");
+});
+
+password.addEventListener("input", function() {
+    warningMessage.classList.add("d-none");
+});
+
+
+    </script>
+
+</body>
+</html>
